@@ -162,12 +162,18 @@ export function App() {
         return;
       }
       if (!project) return;
+      /*
+       * Must follow the visual order of the tab strip: 4 is 体检 and 5 is 信息.
+       * 体检 was added without updating this table, so 4 jumped to 信息 and the
+       * new page had no shortcut at all.
+       */
       const tabs: Record<string, Tab> = {
         '1': 'arrangement',
         '2': 'style',
         '3': 'mixer',
-        '4': 'overview',
-        '5': 'diagnostics',
+        '4': 'insight',
+        '5': 'overview',
+        '6': 'diagnostics',
       };
       const next = tabs[event.key];
       if (next) setTab(next);
@@ -229,10 +235,36 @@ export function App() {
 
       {!project ? (
         <div className={'drop' + (dragging ? ' over' : '')}>
-          <div>
-            <strong>把 .flp 拖进来</strong>
-            文件只在本地解析，不会上传。支持 FL Studio 2025（其他版本降级为只读元数据）。
-            {error && <div style={{ color: 'var(--danger)', marginTop: 12 }}>{error}</div>}
+          <div className="drop-inner">
+            <div className="drop-title">把 .flp 拖进窗口</div>
+            <div className="drop-sub">
+              或者点右上角「打开 .flp」。文件只在本地解析，不会上传。
+            </div>
+
+            <div className="drop-grid">
+              <div>
+                <b>编排</b>
+                每个编配的剪辑、轨道名、时间刻度与概览条
+              </div>
+              <div>
+                <b>样式</b>
+                钢琴卷帘，可按通道筛选，点音符看力度与声像
+              </div>
+              <div>
+                <b>混音台</b>
+                每条总线的效果器链，按信号顺序排列
+              </div>
+              <div>
+                <b>体检</b>
+                依赖清单、轨道状态快照、两个工程对比
+              </div>
+            </div>
+
+            <div className="drop-foot">
+              FL Studio 2025 已验证 · 其他版本默认只读元数据 · 不修改任何文件
+            </div>
+
+            {error && <div className="drop-error">{error}</div>}
           </div>
         </div>
       ) : (
@@ -395,7 +427,7 @@ export function App() {
         只读 · 完全离线 · 不上传 · 非官方工具，与 Image-Line 无关联
         {project && ` · 解析 ${project.channels.length} 通道 / ${project.patterns.length} 个样式`}
         {' · '}
-        <span style={{ opacity: 0.7 }}>1-5 切换标签 · Ctrl+O 打开</span>
+        <span style={{ opacity: 0.7 }}>1-6 切换标签 · Ctrl+O 打开</span>
       </footer>
     </div>
   );
