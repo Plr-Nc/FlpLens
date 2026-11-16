@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Note, Pattern, Project } from '../flp/project.ts';
 import { TimelineView } from '../components/TimelineView.tsx';
 import { ExportMidi } from '../components/ExportMidi.tsx';
@@ -25,6 +25,8 @@ function noteName(key: number): string {
 }
 
 export function StyleView(props: {
+  /** Channel to filter by when the view opens; the chips can still override. */
+  focusChannel?: number | null;
   project: Project;
   pattern: Pattern | null;
   ppq: number;
@@ -33,7 +35,23 @@ export function StyleView(props: {
 }) {
   const { pattern, project } = props;
   const [rowHeight, setRowHeight] = useState(12);
-  const [channelFilter, setChannelFilter] = useState<number | 'all'>('all');
+
+  /*
+   * Selecting a channel in the rack re-targets the filter without remounting the
+   * view — remounting would also reset row height and the control-lane setting,
+   * which the user tuned deliberately.
+   */
+  useEffect(() => {
+    if (props.focusChannel !== null && props.focusChannel !== undefined) {
+      setChannelFilter(props.focusChannel);
+    }
+  }, [props.focusChannel]);
+  /*
+   * The channel filter starts from whatever the rack has selected, so clicking a
+   * channel on the right actually goes somewhere. It still resets when a
+   * different pattern is opened — the filter belongs to the pattern being read.
+   */
+  const [channelFilter, setChannelFilter] = useState<number | 'all'>(props.focusChannel ?? 'all');
   const [param, setParam] = useState<ControlParam>('velocity');
   const [laneHeight, setLaneHeight] = useState(LANE_DEFAULT);
   const [selectedNote, setSelectedNote] = useState<{ note: Note; index: number } | null>(null);

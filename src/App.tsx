@@ -287,7 +287,13 @@ export function App() {
                 setSelectedPattern(index);
                 setTab('style');
               }}
-              onSelectChannel={setSelectedChannel}
+              onSelectChannel={(index) => {
+                setSelectedChannel(index);
+                // Jumping to the pattern view with this channel filtered is the
+                // only actionable meaning of "select a channel" in a read-only
+                // viewer; before this, clicking a rack row only recoloured it.
+                setTab('style');
+              }}
             />
             <SplitPane
               direction="horizontal"
@@ -301,7 +307,12 @@ export function App() {
               <ChannelList
                 channels={project.channels}
                 selected={selectedChannel}
-                onSelect={setSelectedChannel}
+                onSelect={(index) => {
+                  setSelectedChannel(index);
+                  // Selecting a rack channel opens the pattern view filtered to
+                  // it — the only actionable reading of that click here.
+                  setTab('style');
+                }}
               />
               <section className="content">
             <div className="tabs">
@@ -377,10 +388,12 @@ export function App() {
 
             {tab === 'style' && (
               <StyleView
+                key={`${pattern}`}
                 project={project}
                 pattern={pattern}
                 ppq={project.meta.ppq}
                 onPickPattern={setSelectedPattern}
+                focusChannel={selectedChannel}
               />
             )}
 
