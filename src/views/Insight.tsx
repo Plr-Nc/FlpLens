@@ -329,7 +329,15 @@ export function Insight(props: { project: Project; fileName: string | null }) {
           }
           note={`VST ${inventory.plugins.length} 种 · 名称未读到 ${inventory.stats.unidentifiedChannels} 个`}
         />
-        <Stat label="采样文件" value={inventory.samples.length} note={`独立路径 · ${inventory.stats.sampleChannels} 个通道引用`} />
+        <Stat
+          label="采样文件"
+          value={inventory.samples.length}
+          note={
+            inventory.opaqueSampleChannels.length > 0
+              ? `独立路径 · 另有 ${inventory.opaqueSampleChannels.length} 个通道读不到路径`
+              : `独立路径 · ${inventory.stats.sampleChannels} 个通道引用`
+          }
+        />
         <Stat
           label="空样式"
           value={inventory.unusedPatterns.length}
@@ -356,6 +364,26 @@ export function Insight(props: { project: Project; fileName: string | null }) {
         />
       </div>
       </Disclosure>
+
+      {inventory.opaqueSampleChannels.length > 0 && (
+        <Disclosure
+          title="读不到采样路径的通道"
+          defaultOpen={false}
+          meta={`${inventory.opaqueSampleChannels.length} 个`}
+        >
+          <div className="insight-hint insight-hint-block">
+            Slicex、Fruity Slicer 这类采样器把源文件存自己的状态块里，不写通道的采样路径字段。
+            它们的音频不在上面的清单里，也没有计入统计。
+          </div>
+          <div className="insight-chips">
+            {inventory.opaqueSampleChannels.map((channel) => (
+              <span className="insight-chip" key={channel.index}>
+                {channel.name} <em>{channel.device}</em>
+              </span>
+            ))}
+          </div>
+        </Disclosure>
+      )}
 
       {inventory.duplicatedSamples.length > 0 && (
         <Disclosure

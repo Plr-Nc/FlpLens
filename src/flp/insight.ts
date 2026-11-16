@@ -65,6 +65,11 @@ export type Inventory = {
   orphanChannels: { index: number; name: string; kind: string }[];
   /** The same sample path loaded into more than one channel. */
   duplicatedSamples: SampleUsage[];
+  /**
+   * Channels running a sampling device whose file is not stored in the channel's
+   * sample-path field. Their audio is therefore missing from `samples`.
+   */
+  opaqueSampleChannels: { index: number; name: string; device: string }[];
   /** Patterns referenced by clips but carrying no notes. */
   silentPatterns: PatternUsage[];
   stats: {
@@ -190,6 +195,21 @@ export function buildInventory(project: Project): Inventory {
 
   const duplicatedSamples = samples.filter((sample) => sample.channels.length > 1);
 
+  /*
+   * Generators that load a file internally without writing it to the channel's
+   * sample-path field. Their contribution is invisible to the sample list, so it
+   * is counted rather than omitted — otherwise "146 samples" looks complete when
+   * five of the channels actually reference audio we cannot name.
+   */
+  const SAMPLING_DEVICES = new Set(['Slicex', 'Fruity Slicer', 'Fruity Granulizer', 'Edison']);
+  const opaqueSampleChannels = project.channels
+    .filter((channel) => !channel.samplePath && SAMPLING_DEVICES.has(channel.internalName))
+    .map((channel) => ({
+      index: channel.index,
+      name: channel.name,
+      device: channel.internalName,
+    }));
+
   return {
     plugins,
     unidentifiedPlugins,
@@ -199,6 +219,7 @@ export function buildInventory(project: Project): Inventory {
     orphanChannels,
     duplicatedSamples,
     silentPatterns,
+    opaqueSampleChannels,
     stats: {
       channels: project.channels.length,
       patterns: project.patterns.length,

@@ -17,7 +17,13 @@ export type IssueCode =
   | 'REF_MISSING'
   | 'CHANNEL_COUNT_MISMATCH'
   | 'NOTE_BLOB_TRAILING'
-  | 'PLAYLIST_EMPTY';
+  | 'PLAYLIST_EMPTY'
+  /**
+   * Channels wrap a third-party plugin whose record carried no readable name.
+   * Not an error — FL has several plugin-record layouts and only some of them
+   * store a name — but the user should know why the plugin list looks partial.
+   */
+  | 'PLUGIN_NAME_MISSING';
 
 export type Severity = 'fatal' | 'warn' | 'info';
 

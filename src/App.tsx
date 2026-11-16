@@ -10,6 +10,7 @@ import { Insight } from './views/Insight.tsx';
 import { Browser } from './views/Browser.tsx';
 import { SplitPane } from './components/SplitPane.tsx';
 import { Settings } from './components/Settings.tsx';
+import { GlobalSearch } from './components/GlobalSearch.tsx';
 
 type Tab = 'arrangement' | 'style' | 'mixer' | 'insight' | 'overview' | 'diagnostics';
 
@@ -197,6 +198,19 @@ export function App() {
         )}
         {project && fatal > 0 && <span className="badge warn">{fatal} 个致命问题</span>}
         <div className="spacer" />
+        <GlobalSearch
+          project={project}
+          onPick={(hit) => {
+            if (hit.kind === 'pattern') {
+              setSelectedPattern(hit.index);
+              setTab('style');
+            } else if (hit.kind === 'plugin') {
+              setTab('mixer');
+            } else {
+              setSelectedChannel(hit.index);
+            }
+          }}
+        />
         <span className="badge">{fileName || '未打开文件'}</span>
         <Settings />
         <button onClick={() => inputRef.current?.click()}>打开 .flp</button>

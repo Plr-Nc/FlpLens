@@ -647,5 +647,27 @@ export function parseFlp(
     });
   }
 
+  /*
+   * Report channels whose plugin name could not be read.
+   *
+   * FL writes plugin records in several layouts; only some carry a name field.
+   * The rest still hold a plugin, so the channel is not "empty" — without this
+   * note the plugin list just looks mysteriously short and there is nothing in
+   * the diagnostics explaining why.
+   */
+  const unnamedPlugins = channels.filter(
+    (channel) => !channel.vst && channel.internalName === WRAPPER_INTERNAL_NAME,
+  ).length;
+  if (unnamedPlugins > 0) {
+    addIssue(diag, {
+      code: 'PLUGIN_NAME_MISSING',
+      severity: 'info',
+      actual: unnamedPlugins,
+      message:
+        `${unnamedPlugins} channel(s) wrap a plugin whose record has no name field; ` +
+        'the plugin list shows them by channel name instead',
+    });
+  }
+
   return empty();
 }

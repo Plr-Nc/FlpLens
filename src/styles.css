@@ -2768,3 +2768,115 @@ footer {
   margin-left: auto;
   flex: 0 0 auto;
 }
+
+/* ---------- global search ---------- */
+
+.global-search {
+  position: relative;
+  flex: 0 1 300px;
+  min-width: 160px;
+}
+
+.global-search-input {
+  width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: calc(11.5px * var(--font-scale));
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.global-search-input::placeholder {
+  color: var(--faint);
+}
+
+.global-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.global-search-panel {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 60;
+  width: 380px;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+  animation: flp-pop var(--dur-base) var(--ease-out);
+  padding: 4px;
+}
+
+.global-search-group {
+  padding: 2px 0 4px;
+}
+
+.global-search-title {
+  padding: 5px 9px 3px;
+  font-size: calc(9.5px * var(--font-scale));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.global-search-hit {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 9px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: calc(11.5px * var(--font-scale));
+  text-align: left;
+  cursor: pointer;
+}
+
+.global-search-hit.is-active {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.global-search-hit .hit-label {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-search-hit .hit-detail {
+  margin-left: auto;
+  flex: 0 0 auto;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--faint);
+  font-size: calc(10px * var(--font-scale));
+}
+
+.global-search-empty {
+  padding: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: calc(11px * var(--font-scale));
+}
+
+.global-search-foot {
+  padding: 6px 9px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: calc(9.5px * var(--font-scale));
+}
