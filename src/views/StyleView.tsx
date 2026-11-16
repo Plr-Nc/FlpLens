@@ -27,6 +27,8 @@ function noteName(key: number): string {
 export function StyleView(props: {
   /** Channel to filter by when the view opens; the chips can still override. */
   focusChannel?: number | null;
+  /** Increments each time the rack asks for a filter, so a repeat click still applies. */
+  focusToken?: number;
   project: Project;
   pattern: Pattern | null;
   ppq: number;
@@ -35,23 +37,18 @@ export function StyleView(props: {
 }) {
   const { pattern, project } = props;
   const [rowHeight, setRowHeight] = useState(12);
+  const [channelFilter, setChannelFilter] = useState<number | 'all'>('all');
 
   /*
-   * Selecting a channel in the rack re-targets the filter without remounting the
-   * view — remounting would also reset row height and the control-lane setting,
-   * which the user tuned deliberately.
+   * The filter is driven from outside and only re-applied when the caller says
+   * so — `focusToken` increments on every rack click, and opening another
+   * pattern bumps it too with a null focus. Using a token instead of a `key`
+   * keeps row height and lane height alive across selections, and one effect
+   * instead of two avoids the reset overwriting the focus.
    */
   useEffect(() => {
-    if (props.focusChannel !== null && props.focusChannel !== undefined) {
-      setChannelFilter(props.focusChannel);
-    }
-  }, [props.focusChannel]);
-  /*
-   * The channel filter starts from whatever the rack has selected, so clicking a
-   * channel on the right actually goes somewhere. It still resets when a
-   * different pattern is opened — the filter belongs to the pattern being read.
-   */
-  const [channelFilter, setChannelFilter] = useState<number | 'all'>(props.focusChannel ?? 'all');
+    setChannelFilter(props.focusChannel ?? 'all');
+  }, [props.focusToken]);
   const [param, setParam] = useState<ControlParam>('velocity');
   const [laneHeight, setLaneHeight] = useState(LANE_DEFAULT);
   const [selectedNote, setSelectedNote] = useState<{ note: Note; index: number } | null>(null);

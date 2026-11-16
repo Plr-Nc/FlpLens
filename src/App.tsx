@@ -19,6 +19,8 @@ export function App() {
   const [fileName, setFileName] = useState('');
   const [tab, setTab] = useState<Tab>('arrangement');
   const [selectedChannel, setSelectedChannel] = useState<number | null>(null);
+  /** Bumped on every rack click so the pattern view re-applies the filter even for a repeat selection. */
+  const [focusToken, setFocusToken] = useState(0);
   const [selectedPattern, setSelectedPattern] = useState<number | null>(null);
   const [arrangement, setArrangement] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -285,6 +287,8 @@ export function App() {
               selectedPattern={selectedPattern}
               onSelectPattern={(index) => {
                 setSelectedPattern(index);
+                setSelectedChannel(null);
+                setFocusToken((value) => value + 1);
                 setTab('style');
               }}
               onSelectChannel={(index) => {
@@ -309,8 +313,9 @@ export function App() {
                 selected={selectedChannel}
                 onSelect={(index) => {
                   setSelectedChannel(index);
-                  // Selecting a rack channel opens the pattern view filtered to
-                  // it — the only actionable reading of that click here.
+                  setFocusToken((value) => value + 1);
+                  // Selecting a rack channel opens the pattern view filtered
+                  // to it — the only actionable reading of that click here.
                   setTab('style');
                 }}
               />
@@ -380,6 +385,10 @@ export function App() {
                   selectedPattern={selectedPattern}
                   onSelectPattern={(index) => {
                     setSelectedPattern(index);
+                    // Opening a pattern means "show me this pattern": clear
+                    // the rack focus so the filter returns to 全部.
+                    setSelectedChannel(null);
+                    setFocusToken((value) => value + 1);
                     setTab('style');
                   }}
                 />
@@ -394,6 +403,7 @@ export function App() {
                 ppq={project.meta.ppq}
                 onPickPattern={setSelectedPattern}
                 focusChannel={selectedChannel}
+                focusToken={focusToken}
               />
             )}
 
