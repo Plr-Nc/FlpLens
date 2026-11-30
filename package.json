@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build && node scripts/inline.mjs",
     "build:static": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test test/parse.test.mjs test/insight.test.mjs test/search.test.mjs test/midi.test.mjs",
+    "test": "node --test test/parse.test.mjs test/insight.test.mjs test/search.test.mjs test/crate.test.mjs test/midi.test.mjs",
     "verify": "node scripts/verify.mjs",
     "fixture": "node scripts/make-fixture.mjs test/fixtures/minimal/sample.flp",
     "demo": "node scripts/make-demo.mjs docs/demo.flp",
