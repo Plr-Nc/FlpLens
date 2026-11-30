@@ -12,3 +12,6 @@ test-results/
 # local design notes, not published
 planning/
 open.cmd
+
+# 逆向实验产物与用户提供的样本
+_fst-test/
