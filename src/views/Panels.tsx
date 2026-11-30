@@ -6,7 +6,7 @@ import { buildInventory } from '../flp/insight.ts';
 const KIND_COLOR: Record<number, string> = {
   0: '#7f8fa6',
   1: '#9b7fd6',
-  2: '#4a9eff',
+  2: '#d8833a',
   3: '#c0a04a',
   4: '#45c08a',
   5: '#e8a33d',
