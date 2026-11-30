@@ -447,7 +447,7 @@ export function App() {
       {dragging && <div className="drop-overlay">松开以打开工程</div>}
 
       <footer>
-        只读 · 完全离线 · 不上传 · 非官方工具，与 Image-Line 无关联
+        只读 · 完全离线 · 不上传
         {project && ` · 解析 ${project.channels.length} 通道 / ${project.patterns.length} 个样式`}
         {' · '}
         <span style={{ opacity: 0.7 }}>1-6 切换标签 · Ctrl+O 打开</span>
