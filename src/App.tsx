@@ -7,13 +7,12 @@ import { Arrangement } from './views/Arrangement.tsx';
 import { StyleView } from './views/StyleView.tsx';
 import { Mixer } from './views/Mixer.tsx';
 import { Insight } from './views/Insight.tsx';
-import { Crate } from './views/Crate.tsx';
 import { Browser } from './views/Browser.tsx';
 import { SplitPane } from './components/SplitPane.tsx';
 import { Settings } from './components/Settings.tsx';
 import { GlobalSearch } from './components/GlobalSearch.tsx';
 
-type Tab = 'arrangement' | 'style' | 'mixer' | 'crate' | 'insight' | 'overview' | 'diagnostics';
+type Tab = 'arrangement' | 'style' | 'mixer' | 'insight' | 'overview' | 'diagnostics';
 
 export function App() {
   const [project, setProject] = useState<Project | null>(null);
@@ -174,10 +173,9 @@ export function App() {
         '1': 'arrangement',
         '2': 'style',
         '3': 'mixer',
-        '4': 'crate',
-        '5': 'insight',
-        '6': 'overview',
-        '7': 'diagnostics',
+        '4': 'insight',
+        '5': 'overview',
+        '6': 'diagnostics',
       };
       const next = tabs[event.key];
       if (next) setTab(next);
@@ -332,9 +330,6 @@ export function App() {
               <button className={tab === 'mixer' ? 'active' : ''} onClick={() => setTab('mixer')}>
                 混音台
               </button>
-              <button className={tab === 'crate' ? 'active' : ''} onClick={() => setTab('crate')}>
-                搬运
-              </button>
               <button className={tab === 'insight' ? 'active' : ''} onClick={() => setTab('insight')}>
                 体检
               </button>
@@ -377,8 +372,6 @@ export function App() {
                 <button onClick={toggleForceUnverified}>仍然尝试解析</button>
               </div>
             )}
-
-            {tab === 'crate' && <Crate project={project} fileName={fileName} />}
 
             {tab === 'insight' && <Insight project={project} fileName={fileName} />}
 
@@ -457,7 +450,7 @@ export function App() {
         只读 · 完全离线 · 不上传 · 非官方工具，与 Image-Line 无关联
         {project && ` · 解析 ${project.channels.length} 通道 / ${project.patterns.length} 个样式`}
         {' · '}
-        <span style={{ opacity: 0.7 }}>1-7 切换标签 · Ctrl+O 打开</span>
+        <span style={{ opacity: 0.7 }}>1-6 切换标签 · Ctrl+O 打开</span>
       </footer>
     </div>
   );
